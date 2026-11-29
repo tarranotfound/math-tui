@@ -72,6 +72,8 @@ int main() {
 
     expect_near("18 / -3", -6.0);
 
+    expect_near("2 + 3 * 4 - 5", 9.0);
+
     if (failures != 0) {
         std::cerr << failures << " test(s) failed\n";
         return EXIT_FAILURE;
