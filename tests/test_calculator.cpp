@@ -78,6 +78,8 @@ int main() {
 
     expect_near("((((7))))", 7.0);
 
+    expect_error("1 / (2 - 2)");
+
     if (failures != 0) {
         std::cerr << failures << " test(s) failed\n";
         return EXIT_FAILURE;
