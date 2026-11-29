@@ -50,6 +50,8 @@ int main() {
     expect_error("2 3");
     expect_error(".");
 
+    expect_near("10 - 3 - 2", 5.0);
+
     if (failures != 0) {
         std::cerr << failures << " test(s) failed\n";
         return EXIT_FAILURE;
