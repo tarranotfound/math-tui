@@ -62,6 +62,8 @@ int main() {
 
     expect_near("0.1 + 0.2", 0.3);
 
+    expect_near("0007 + 1", 8.0);
+
     if (failures != 0) {
         std::cerr << failures << " test(s) failed\n";
         return EXIT_FAILURE;
