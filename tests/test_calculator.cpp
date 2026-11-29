@@ -60,6 +60,8 @@ int main() {
 
     expect_near("(-2) * (-3)", 6.0);
 
+    expect_near("0.1 + 0.2", 0.3);
+
     if (failures != 0) {
         std::cerr << failures << " test(s) failed\n";
         return EXIT_FAILURE;
