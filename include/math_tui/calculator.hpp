@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cctype>
 #include <cmath>
 #include <cstddef>
 #include <stdexcept>
@@ -49,9 +50,7 @@ private:
     }
 
     void skip_whitespace() {
-        while (!at_end() && (input_[position_] == ' ' ||
-               input_[position_] == '\t' || input_[position_] == '\n' ||
-               input_[position_] == '\r')) {
+        while (!at_end() && std::isspace(static_cast<unsigned char>(input_[position_]))) {
             ++position_;
         }
     }

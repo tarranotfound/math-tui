@@ -67,6 +67,7 @@ int main() {
     expect_near("12. + .5", 12.5);
 
     expect_near("\t2 + 3\n", 5.0);
+    expect_near("\v2 + 3\f", 5.0);
 
     expect_near("2 * (3 + (4 * 5))", 46.0);
 
