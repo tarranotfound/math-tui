@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cctype>
 #include <cmath>
 #include <cstddef>
 #include <stdexcept>
@@ -49,9 +50,7 @@ private:
     }
 
     void skip_whitespace() {
-        while (!at_end() && (input_[position_] == ' ' ||
-               input_[position_] == '\t' || input_[position_] == '\n' ||
-               input_[position_] == '\r')) {
+        while (!at_end() && std::isspace(static_cast<unsigned char>(input_[position_]))) {
             ++position_;
         }
     }
@@ -65,13 +64,23 @@ private:
         return false;
     }
 
+    double checked_result(double value, std::size_t operator_position) const {
+        if (!std::isfinite(value)) {
+            throw ParseError("result is outside the supported numeric range",
+                             operator_position);
+        }
+        return value;
+    }
+
     double parse_sum() {
         double value = parse_product();
         while (true) {
             if (consume('+')) {
-                value += parse_product();
+                const std::size_t operator_position = position_ - 1;
+                value = checked_result(value + parse_product(), operator_position);
             } else if (consume('-')) {
-                value -= parse_product();
+                const std::size_t operator_position = position_ - 1;
+                value = checked_result(value - parse_product(), operator_position);
             } else {
                 return value;
             }
@@ -82,14 +91,15 @@ private:
         double value = parse_unary();
         while (true) {
             if (consume('*')) {
-                value *= parse_unary();
+                const std::size_t operator_position = position_ - 1;
+                value = checked_result(value * parse_unary(), operator_position);
             } else if (consume('/')) {
                 const std::size_t operator_position = position_ - 1;
                 const double divisor = parse_unary();
                 if (divisor == 0.0) {
                     throw ParseError("division by zero", operator_position);
                 }
-                value /= divisor;
+                value = checked_result(value / divisor, operator_position);
             } else {
                 return value;
             }

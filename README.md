@@ -32,7 +32,11 @@ cmake --build build
 ./build/math-tui "(8 - 3) * 2"
 # 10
 
+echo "8 - 3 * 2" | ./build/math-tui -
+# 2
+
 ./build/math-tui --help
+./build/math-tui --version
 ```
 
 Pass the expression as one quoted argument when it contains spaces. The
@@ -53,7 +57,7 @@ sum        := product (('+' | '-') product)*
 product    := unary (('*' | '/') unary)*
 unary      := ('+' | '-') unary | primary
 primary    := number | '(' expression ')'
-number     := digits ('.' digits)? | '.' digits
+number     := digits ('.' digits*)? | '.' digits
 ```
 
 Division by zero, malformed expressions, and trailing characters are reported

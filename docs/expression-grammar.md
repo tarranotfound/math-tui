@@ -8,7 +8,7 @@ sum         := product (('+' | '-') product)*
 product     := unary (('*' | '/') unary)*
 unary       := ('+' | '-') unary | primary
 primary     := number | '(' expression ')'
-number      := digits ('.' digits)? | '.' digits
+number      := digits ('.' digits*)? | '.' digits
 digits      := [0-9]+
 ```
 
