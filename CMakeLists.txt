@@ -19,4 +19,8 @@ if(BUILD_TESTING)
     add_test(NAME cli-version COMMAND math-tui --version)
     set_tests_properties(cli-version PROPERTIES
         PASS_REGULAR_EXPRESSION "math-tui 0.1.0")
+    add_test(NAME cli-stdin
+        COMMAND ${CMAKE_COMMAND}
+            -DPROGRAM=$<TARGET_FILE:math-tui>
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_stdin.cmake)
 endif()

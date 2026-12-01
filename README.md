@@ -32,6 +32,9 @@ cmake --build build
 ./build/math-tui "(8 - 3) * 2"
 # 10
 
+echo "8 - 3 * 2" | ./build/math-tui -
+# 2
+
 ./build/math-tui --help
 ./build/math-tui --version
 ```
