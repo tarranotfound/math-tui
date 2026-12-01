@@ -33,6 +33,7 @@ cmake --build build
 # 10
 
 ./build/math-tui --help
+./build/math-tui --version
 ```
 
 Pass the expression as one quoted argument when it contains spaces. The
